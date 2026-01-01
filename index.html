@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>كل عام وأنتِ معي يا تفاحة قلبي</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #fff0f5, #ffe6ee);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Amiri', serif;
+    overflow: hidden;
+}
+
+/* النص */
+.container {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    max-width: 900px;
+    padding: 30px;
+    color: #4b2b3a;
+}
+
+#mainText, #name, #subText {
+    opacity: 0;
+    transform: translateY(25px);
+}
+
+/* تسلسل الظهور */
+#mainText {
+    font-size: 3.2em;
+    margin-bottom: 20px;
+    animation: fadeUp 3s ease forwards;
+}
+
+#name {
+    font-size: 2em;
+    margin-bottom: 25px;
+    color: #b04a6f;
+    animation: fadeUp 3s ease forwards;
+    animation-delay: 2s;
+}
+
+#subText {
+    font-size: 1.5em;
+    line-height: 1.9;
+    animation: fadeUp 3s ease forwards;
+    animation-delay: 4s;
+}
+
+/* زر الموسيقى */
+#audioBtn, #imageBtn {
+    position: fixed;
+    bottom: 25px;
+    padding: 10px 18px;
+    border-radius: 30px;
+    border: none;
+    background: rgba(255,255,255,0.8);
+    font-family: 'Amiri', serif;
+    cursor: pointer;
+    z-index: 15;
+    opacity: 0;
+    animation: fadeUp 2s ease forwards;
+    animation-delay: 6s;
+}
+
+#audioBtn { right: 25px; }
+#imageBtn { left: 25px; }
+
+/* القلوب */
+.heart {
+    position: absolute;
+    font-size: 18px;
+    animation: float 6s infinite ease-in-out;
+    opacity: 0.6;
+    z-index: 1;
+}
+
+@keyframes float {
+    from { transform: translateY(0); }
+    to { transform: translateY(-120vh); }
+}
+
+/* الصورة الخاصة */
+#overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(255,240,245,0.85);
+    backdrop-filter: blur(8px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+}
+
+#overlayContent {
+    text-align: center;
+    animation: imageAppear 1.8s ease forwards;
+}
+
+#overlay img {
+    max-width: 80%;
+    max-height: 80%;
+    border-radius: 20px;
+    animation: heartbeat 3s infinite;
+}
+
+/* النص تحت الصورة */
+#overlayText {
+    margin-top: 20px;
+    font-size: 1.4em;
+    color: #5a2d3a;
+    line-height: 1.8;
+}
+
+/* الحركات */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes imageAppear {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+    100% { transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div id="mainText">كل عام وأنتِ معي يا تفاحة قلبي</div>
+    <div id="name">Rochty</div>
+    <div id="subText">
+        في بداية عامٍ جديد، لا أجد أمنية أصدق  
+        من أن تبقي معي ما حييت وبعد أن أفنى…  
+        يا هدوء حياتي وسكينة أيامي،  
+        يا مقيمة في القلب ومالكة له.  
+        <br><br>
+        أريدكِ معي ما دام في العمر امتداد،  
+        وما بقي للروح معنى في الدنيا والآخرة.  
+        <br><br>
+        نحبك بزااف يا كل سنيني وأيامي  
+        وبهجة حياتي وروشتي وحبوبتي الحلوة.
+    </div>
+</div>
+
+<!-- الموسيقى الأساسية -->
+<audio id="bgMusic" loop>
+    <source src="my_music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- أزرار -->
+<button id="audioBtn">تشغيل الموسيقى 🎵</button>
+<button id="imageBtn">اضغط هنا 🤍</button>
+
+<!-- صورة خاصة -->
+<div id="overlay" onclick="this.style.display='none'">
+    <div id="overlayContent">
+        <img src="special_image.jpg">
+        <div id="overlayText">
+            أنتِ المعنى..<br>
+            فهنا بدأت الحكاية<br>
+            وكل ما بعدها يقين يازيونتي أنت..
+        </div>
+    </div>
+</div>
+
+<script>
+/* تشغيل الموسيقى */
+const music = document.getElementById("bgMusic");
+const audioBtn = document.getElementById("audioBtn");
+let playing = false;
+
+audioBtn.onclick = () => {
+    if (!playing) {
+        music.play();
+        audioBtn.innerText = "إيقاف الموسيقى 🔇";
+    } else {
+        music.pause();
+audioBtn.innerText = "تشغيل الموسيقى 🎵";
+    }
+    playing = !playing;
+};
+
+/* زر الصورة */
+document.getElementById("imageBtn").onclick = () => {
+    document.getElementById("overlay").style.display = "flex";
+};
+
+/* قلوب متحركة */
+for (let i = 0; i < 40; i++) {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "🤍";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.top = Math.random() * 100 + "vh";
+    heart.style.animationDuration = (Math.random() * 4 + 4) + "s";
+    document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
